@@ -1,0 +1,6 @@
+{
+  "name": "ChromaSpool",
+  "description": "White-balance 3D printer filament photos against a white card or printer paper to measure accurate HEX, RGB, HSL, and CMYK colors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

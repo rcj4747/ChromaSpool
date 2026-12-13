@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">ChromaSpool</string>
+
+    <!-- Landing / Empty State -->
+    <string name="landing_tagline">Filament Colorimeter</string>
+    <string name="landing_headline">Measure true filament colors in any light</string>
+    <string name="landing_subtitle">Photograph your filament on a white card, 18% gray card, or plain printer paper to neutralize lighting tint and get exact slicer-ready color codes.</string>
+    <string name="landing_hero_cd">3D printer filament spool resting on a white balance calibration card</string>
+    <string name="action_take_photo">Take Photo</string>
+    <string name="action_choose_photo">Choose Photo</string>
+    <string name="step_one_title">1. Frame</string>
+    <string name="step_one_desc">Place filament on a white card, gray card, or printer paper</string>
+    <string name="step_two_title">2. Sample</string>
+    <string name="step_two_desc">Drag W onto the white surface and F onto the filament</string>
+    <string name="step_three_title">3. Copy</string>
+    <string name="step_three_desc">Get white-balanced HEX, RGB, HSL, and CMYK</string>
+
+    <!-- Top App Bar & Navigation -->
+    <string name="cd_help_tips">Calibration tips</string>
+    <string name="cd_take_new_photo">Take a new photo</string>
+    <string name="cd_choose_new_photo">Choose another photo</string>
+    <string name="cd_close_photo">Return to home</string>
+    <string name="cd_reset_reticles">Reset reticle positions</string>
+    <string name="cd_copy_value">Copy %1$s value</string>
+    <string name="cd_switch_color_format">Switch color format between HEX, RGB, HSL, and CMYK</string>
+
+    <!-- Canvas & Preview Controls -->
+    <string name="preview_original">Original</string>
+    <string name="preview_balanced">Balanced</string>
+    <string name="preview_toggle_cd">Toggle white-balanced photo preview</string>
+    <string name="reticle_white_label">W</string>
+    <string name="reticle_filament_label">F</string>
+    <string name="reticle_white_badge">White Ref</string>
+    <string name="reticle_filament_badge">Filament</string>
+    <string name="loupe_white_title">White Reference (4×)</string>
+    <string name="loupe_filament_title">Filament Target (4×)</string>
+    <string name="canvas_hint">Drag W onto the white background and F onto the filament</string>
+
+    <!-- Sample Radius -->
+    <string name="sample_radius_label">Sample Area</string>
+    <string name="radius_small">Small</string>
+    <string name="radius_medium">Medium</string>
+    <string name="radius_large">Large</string>
+
+    <!-- Reference Surface Presets -->
+    <string name="white_ref_label">Reference Card</string>
+    <string name="white_ref_white_card">White Card</string>
+    <string name="white_ref_white_card_detail">92% Neutral</string>
+    <string name="white_ref_gray_card">Gray Card</string>
+    <string name="white_ref_gray_card_detail">18% Neutral</string>
+    <string name="white_ref_printer_paper">Printer Paper</string>
+    <string name="white_ref_printer_paper_detail">Close Enough</string>
+
+    <!-- Color Readout Dock -->
+    <string name="swatch_corrected_label">White-Balanced</string>
+    <string name="swatch_raw_label">Raw</string>
+    <string name="label_hex">HEX</string>
+    <string name="label_rgb">RGB</string>
+    <string name="label_hsl">HSL</string>
+    <string name="label_cmyk">CMYK</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_copy_all">Copy All</string>
+    <string name="snackbar_copied">Copied %1$s</string>
+    <string name="snackbar_copied_all">Copied all color codes</string>
+    <string name="snackbar_camera_unavailable">Camera app unavailable on this device</string>
+
+    <!-- Calibration Diagnostics -->
+    <string name="diag_optimal">White balance locked</string>
+    <string name="diag_clipped">Highlights clipped</string>
+    <string name="diag_underexposed">Reference too dark</string>
+    <string name="diag_high_variance">Uneven surface</string>
+    <string name="diag_modal_title">Calibration Status</string>
+    <string name="diag_optimal_detail">Your white reference looks clean and evenly lit. White-balance correction is locked in and ready to measure.</string>
+    <string name="diag_clipped_detail">The area under W is blown out near pure white, which hides the ambient lighting color cast. Move W off bright glare, or retake the photo with slightly lower exposure.</string>
+    <string name="diag_underexposed_detail">The area under W is very dark, which can amplify camera noise and skew colors. Move W onto a brighter, evenly lit spot on your white reference.</string>
+    <string name="diag_high_variance_detail">The pixels under W vary heavily in brightness or texture. Move W to a smoother, uniform patch of your white reference or switch to a smaller Sample Area.</string>
+    <string name="cd_calibration_info">View white balance calibration details</string>
+    <string name="wb_shift_neutral">Neutral light</string>
+    <string name="wb_shift_warm">Warm cast</string>
+    <string name="wb_shift_cool">Cool cast</string>
+    <string name="wb_shift_green">Green tint</string>
+    <string name="wb_shift_magenta">Magenta tint</string>
+    <string name="ref_rgb_readout">Card RGB %1$d, %2$d, %3$d</string>
+
+    <!-- Loading & Errors -->
+    <string name="loading_photo">Preparing photo for measurement…</string>
+    <string name="error_load_photo">Could not open that photo. Try another image or take a new shot.</string>
+    <string name="action_try_again">Choose Another</string>
+
+    <!-- Calibration Guide Sheet -->
+    <string name="guide_title">Tips for Accurate Color</string>
+    <string name="guide_tip_lighting_title">Use even, diffuse light</string>
+    <string name="guide_tip_lighting_body">Keep both the white reference and your filament under the same light source—near a shaded window or under overhead workbench LEDs works best.</string>
+    <string name="guide_tip_glare_title">Dodge glossy highlights</string>
+    <string name="guide_tip_glare_body">Glossy PLA, PETG, and silk filaments reflect bright white glare. Use the 4× loupe to place F on a clean matte mid-tone area.</string>
+    <string name="guide_tip_card_title">White card, gray card, or printer paper</string>
+    <string name="guide_tip_card_body">An 18% neutral gray card resists highlight clipping on phone cameras, while a 92% white card offers great contrast behind dark filaments. In a pinch, plain white copy paper works well in Printer Paper mode.</string>
+    <string name="guide_tip_exposure_title">Avoid blown-out whites</string>
+    <string name="guide_tip_exposure_body">If the white background clips to pure 255/255/255, the camera loses color-cast information. Slightly lower exposure if ChromaSpool warns of clipping.</string>
+    <string name="action_got_it">Got It</string>
+</resources>
