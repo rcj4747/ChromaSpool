@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChromaSpool — 3D Filament Colorimeter for Android</title>
+  <meta name="description" content="Measure true 3D printer filament colors in any light using a white card, 18% gray card, or printer paper. 100% offline with zero data collection." />
+  <style>
+    :root {
+      --bg: #f7f7f8;
+      --surface: #ffffff;
+      --surface-alt: #f1f2f4;
+      --border: #e2e4e8;
+      --text: #141517;
+      --text-muted: #52565e;
+      --accent: #006d77;
+      --accent-soft: #cdeef2;
+      --accent-ink: #002024;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121315;
+        --surface: #191b1e;
+        --surface-alt: #1e2024;
+        --border: #2e3138;
+        --text: #f2f3f5;
+        --text-muted: #a7acb5;
+        --accent: #4dd0e1;
+        --accent-soft: #004f58;
+        --accent-ink: #bff4fb;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #14191f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .brand-mark span {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2.5px solid #4dd0e1;
+      border-bottom-color: #f45d36;
+      border-left-color: #f45d36;
+      display: block;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    nav a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary {
+        color: #00363d;
+      }
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .privacy-callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .privacy-callout p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 52ch;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        ChromaSpool
+      </a>
+      <nav>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="pill">3D Printing Filament Colorimeter</span>
+        <h1>Measure true filament colors in any light.</h1>
+        <p class="lead">
+          Photograph your 3D printer filament against a photographic white card, an 18% neutral gray card, or everyday printer paper. ChromaSpool removes ambient lighting tint on-device and gives you accurate, slicer-ready HEX, RGB, HSL, and CMYK color values.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./privacy.html">Read Privacy Policy</a>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Key features">
+        <article class="card">
+          <h2>Precision Reticles &amp; 4&times; Loupe</h2>
+          <p>Drag independent reference and filament reticles with a live 4&times; magnified optical loupe to dodge glossy highlights and layer lines.</p>
+        </article>
+        <article class="card">
+          <h2>Three Reference Modes</h2>
+          <p>Switch effortlessly between 92% White Card, 18% Gray Card, and Printer Paper modes using linear Bradford chromatic adaptation.</p>
+        </article>
+        <article class="card">
+          <h2>Slicer-Ready Codes</h2>
+          <p>View and copy white-balanced HEX, RGB, HSL, and CMYK values in one tap—ready for multi-color slicers and print profiles.</p>
+        </article>
+      </section>
+
+      <section class="privacy-callout">
+        <div>
+          <h2 style="font-size: 1rem; margin-bottom: 4px;">100% Offline &amp; Private</h2>
+          <p>ChromaSpool runs entirely on your Android device, requires no internet permission, and never collects or shares your photos or personal data.</p>
+        </div>
+        <a class="btn btn-secondary" href="./privacy.html">Privacy Details</a>
+      </section>
+    </main>
+
+    <footer>
+      <span>ChromaSpool for Android</span>
+      <a href="./privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
+</body>
+</html>
