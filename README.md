@@ -54,7 +54,7 @@ See the full [Privacy Policy](https://rcj4747.github.io/ChromaSpool/privacy.html
 ### Prerequisites
 
 - **JDK 11** or newer (JDK 21 recommended)
-- **Android SDK** with API 36 installed (`ANDROID_SDK_ROOT` configured)
+- **Android SDK** with API 37 (37.2) installed (`ANDROID_SDK_ROOT` configured)
 - Uses the bundled **Gradle Wrapper** (Gradle 9.9.4)
 
 ### Commands
