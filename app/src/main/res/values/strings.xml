@@ -97,5 +97,9 @@
     <string name="guide_tip_card_body">An 18% neutral gray card resists highlight clipping on phone cameras, while a 92% white card offers great contrast behind dark filaments. In a pinch, plain white copy paper works well in Printer Paper mode.</string>
     <string name="guide_tip_exposure_title">Avoid blown-out whites</string>
     <string name="guide_tip_exposure_body">If the white background clips to pure 255/255/255, the camera loses color-cast information. Slightly lower exposure if ChromaSpool warns of clipping.</string>
+    <string name="guide_license_notice">Open-source software licensed under the GNU GPLv3.</string>
+    <string name="guide_project_url">https://rcj4747.github.io/ChromaSpool/</string>
+    <string name="guide_project_url_label">Source, license &amp; privacy policy</string>
+    <string name="cd_open_project_page">Open ChromaSpool project page in browser</string>
     <string name="action_got_it">Got It</string>
 </resources>
