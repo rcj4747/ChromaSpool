@@ -1,6 +1,5 @@
 package com.example.ui
 
-import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -36,7 +35,6 @@ import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -59,6 +57,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -69,7 +68,6 @@ import com.example.R
 import com.example.color.BitmapLoader
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChromaSpoolApp(
     viewModel: ColorimeterViewModel = viewModel()
@@ -77,6 +75,7 @@ fun ChromaSpoolApp(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val selectedReferenceMode by viewModel.whiteReferenceMode.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val haptics = LocalHapticFeedback.current
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
@@ -106,17 +105,10 @@ fun ChromaSpoolApp(
             val uri = BitmapLoader.createCameraCaptureUri(context)
             pendingCaptureUri = uri
             cameraLauncher.launch(uri)
-        } catch (_: ActivityNotFoundException) {
-            coroutineScope.launch {
-                snackbarHostState.showSnackbar(
-                    message = context.getString(R.string.snackbar_camera_unavailable),
-                    duration = SnackbarDuration.Short
-                )
-            }
         } catch (_: Exception) {
             coroutineScope.launch {
                 snackbarHostState.showSnackbar(
-                    message = context.getString(R.string.snackbar_camera_unavailable),
+                    message = resources.getString(R.string.snackbar_camera_unavailable),
                     duration = SnackbarDuration.Short
                 )
             }
@@ -259,7 +251,7 @@ fun ChromaSpoolApp(
                         onCopyActiveValue = { _, value ->
                             copyToClipboard(
                                 value,
-                                context.getString(R.string.snackbar_copied, value)
+                                resources.getString(R.string.snackbar_copied, value)
                             )
                         }
                     )

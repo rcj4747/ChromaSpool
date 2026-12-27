@@ -4,7 +4,7 @@
     <!-- Landing / Empty State -->
     <string name="landing_tagline">Filament Colorimeter</string>
     <string name="landing_headline">Measure true filament colors in any light</string>
-    <string name="landing_subtitle">Photograph your filament on a white card, 18% gray card, or plain printer paper to neutralize lighting tint and get exact slicer-ready color codes.</string>
+    <string name="landing_subtitle" formatted="false">Photograph your filament on a white card, 18% gray card, or plain printer paper to neutralize lighting tint and get exact slicer-ready color codes.</string>
     <string name="landing_hero_cd">3D printer filament spool resting on a white balance calibration card</string>
     <string name="action_take_photo">Take Photo</string>
     <string name="action_choose_photo">Choose Photo</string>
