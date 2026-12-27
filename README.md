@@ -63,12 +63,23 @@ See the full [Privacy Policy](https://rcj4747.github.io/ChromaSpool/privacy.html
 # Build a debug APK
 ./gradlew :app:assembleDebug
 
-# Run unit tests (color-science calibration tests)
+# Run local JVM unit tests (color-science calibration tests)
 ./gradlew :app:testDebugUnitTest
+
+# Run instrumented Compose UI tests (requires an unlocked emulator or device)
+./gradlew :app:connectedDebugAndroidTest
 
 # Build a release Android App Bundle (.aab) with R8 shrinking & obfuscation
 ./gradlew :app:bundleRelease
 ```
+
+### Automated UI Tests
+
+Instrumented Compose UI tests live under `app/src/androidTest/java/com/example/ui/` and can be run from Android Studio (right-click `app/src/androidTest` → **Run**) or with `./gradlew :app:connectedDebugAndroidTest`:
+
+- **`LandingScreenTest`** — Hero card, primary photo actions, reference card selection, and compact vs. two-column adaptive layouts.
+- **`ColorReadoutInspectorTest`** — Swatches, color format cycling (`HEX → RGB → HSL → CMYK`), clipboard formatting, sample radius & reference card callbacks, and calibration diagnostics dialog state restoration.
+- **`ChromaSpoolAppEndToEndTest`** — Full app flows including the calibration tips sheet, photo load error handling, synthetic photo measurement workflow (reticles, Original/Balanced preview toggle, clipboard copy + snackbar), and highlight-clipping diagnostic warnings.
 
 ---
 
@@ -77,7 +88,7 @@ See the full [Privacy Policy](https://rcj4747.github.io/ChromaSpool/privacy.html
 - **Language:** Kotlin
 - **UI:** Jetpack Compose & Material Design 3
 - **Architecture:** MVVM (`ViewModel` + `StateFlow`) with a pure Kotlin color-science engine (`ColorScienceEngine`)
-- **Testing:** JUnit 4
+- **Testing:** JUnit 4, Jetpack Compose UI Test (`androidx.compose.ui:ui-test-junit4`)
 
 ---
 
