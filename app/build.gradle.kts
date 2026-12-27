@@ -10,7 +10,7 @@ android {
   defaultConfig {
     applicationId = "com.aistudio.chromaspool.vkrqxm"
     minSdk = 24
-    targetSdk = 36
+    targetSdk = 37
     versionCode = 6
     versionName = "6.0"
 
