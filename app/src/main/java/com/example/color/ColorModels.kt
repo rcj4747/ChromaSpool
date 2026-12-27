@@ -127,11 +127,4 @@ data class ColorMeasurement(
         ColorFormat.HSL -> hsl.toHslString()
         ColorFormat.CMYK -> cmyk.toCmykString()
     }
-
-    fun toCopyAllSummary(): String = buildString {
-        appendLine("HEX: $hex")
-        appendLine("RGB: ${filamentCorrected.toRgbString()}")
-        appendLine("HSL: ${hsl.toHslString()}")
-        append("CMYK: ${cmyk.toCmykString()}")
-    }
 }

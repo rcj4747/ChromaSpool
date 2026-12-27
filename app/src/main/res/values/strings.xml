@@ -30,8 +30,6 @@
     <string name="preview_toggle_cd">Toggle white-balanced photo preview</string>
     <string name="reticle_white_label">W</string>
     <string name="reticle_filament_label">F</string>
-    <string name="reticle_white_badge">White Ref</string>
-    <string name="reticle_filament_badge">Filament</string>
     <string name="loupe_white_title">White Reference (4×)</string>
     <string name="loupe_filament_title">Filament Target (4×)</string>
     <string name="canvas_hint">Drag W onto the white background and F onto the filament</string>
@@ -54,14 +52,7 @@
     <!-- Color Readout Dock -->
     <string name="swatch_corrected_label">White-Balanced</string>
     <string name="swatch_raw_label">Raw</string>
-    <string name="label_hex">HEX</string>
-    <string name="label_rgb">RGB</string>
-    <string name="label_hsl">HSL</string>
-    <string name="label_cmyk">CMYK</string>
-    <string name="action_copy">Copy</string>
-    <string name="action_copy_all">Copy All</string>
     <string name="snackbar_copied">Copied %1$s</string>
-    <string name="snackbar_copied_all">Copied all color codes</string>
     <string name="snackbar_camera_unavailable">Camera app unavailable on this device</string>
 
     <!-- Calibration Diagnostics -->
@@ -69,7 +60,6 @@
     <string name="diag_clipped">Highlights clipped</string>
     <string name="diag_underexposed">Reference too dark</string>
     <string name="diag_high_variance">Uneven surface</string>
-    <string name="diag_modal_title">Calibration Status</string>
     <string name="diag_optimal_detail">Your white reference looks clean and evenly lit. White-balance correction is locked in and ready to measure.</string>
     <string name="diag_clipped_detail">The area under W is blown out near pure white, which hides the ambient lighting color cast. Move W off bright glare, or retake the photo with slightly lower exposure.</string>
     <string name="diag_underexposed_detail">The area under W is very dark, which can amplify camera noise and skew colors. Move W onto a brighter, evenly lit spot on your white reference.</string>
@@ -99,7 +89,6 @@
     <string name="guide_tip_exposure_body">If the white background clips to pure 255/255/255, the camera loses color-cast information. Slightly lower exposure if ChromaSpool warns of clipping.</string>
     <string name="guide_license_notice">Open-source software licensed under the GNU GPLv3.</string>
     <string name="guide_project_url">https://rcj4747.github.io/ChromaSpool/</string>
-    <string name="guide_project_url_label">Source, license &amp; privacy policy</string>
     <string name="cd_open_project_page">Open ChromaSpool project page in browser</string>
     <string name="action_got_it">Got It</string>
 </resources>
