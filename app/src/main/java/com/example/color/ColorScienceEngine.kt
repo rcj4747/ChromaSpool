@@ -1,6 +1,8 @@
 package com.example.color
 
 import android.graphics.Bitmap
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.get
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -169,7 +171,7 @@ object ColorScienceEngine {
             pixels[i] = (0xFF shl 24) or (sr shl 16) or (sg shl 8) or sb
         }
 
-        val outBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val outBitmap = createBitmap(width, height)
         outBitmap.setPixels(pixels, 0, width, 0, 0, width, height)
         return outBitmap
     }
@@ -245,7 +247,7 @@ object ColorScienceEngine {
         }
 
         if (count == 0) {
-            val px = bitmap.getPixel(cx, cy)
+            val px = bitmap[cx, cy]
             val ri = (px ushr 16) and 0xFF
             val gi = (px ushr 8) and 0xFF
             val bi = px and 0xFF

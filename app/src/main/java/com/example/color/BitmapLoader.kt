@@ -5,10 +5,11 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
-import android.media.ExifInterface
 import android.net.Uri
 import android.os.Build
 import androidx.core.content.FileProvider
+import androidx.core.graphics.scale
+import androidx.exifinterface.media.ExifInterface
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -140,7 +141,7 @@ object BitmapLoader {
         val scale = maxEdge.toFloat() / longest.toFloat()
         val targetW = max(1, (source.width * scale).roundToInt())
         val targetH = max(1, (source.height * scale).roundToInt())
-        return Bitmap.createScaledBitmap(source, targetW, targetH, true)
+        return source.scale(targetW, targetH)
     }
 
     private fun Bitmap.ensureArgb8888(): Bitmap {
