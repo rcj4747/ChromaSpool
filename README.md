@@ -63,7 +63,7 @@ See the full [Privacy Policy](https://rcj4747.github.io/ChromaSpool/privacy.html
 # Build a debug APK
 ./gradlew :app:assembleDebug
 
-# Run unit & Robolectric tests (including color-science calibration tests)
+# Run unit tests (color-science calibration tests)
 ./gradlew :app:testDebugUnitTest
 
 # Build a release Android App Bundle (.aab) with R8 shrinking & obfuscation
@@ -77,7 +77,7 @@ See the full [Privacy Policy](https://rcj4747.github.io/ChromaSpool/privacy.html
 - **Language:** Kotlin
 - **UI:** Jetpack Compose & Material Design 3
 - **Architecture:** MVVM (`ViewModel` + `StateFlow`) with a pure Kotlin color-science engine (`ColorScienceEngine`)
-- **Testing:** JUnit 4 & Robolectric
+- **Testing:** JUnit 4
 
 ---
 
